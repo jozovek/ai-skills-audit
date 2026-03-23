@@ -1,22 +1,42 @@
-# 🔎 Are You Packaging Your AI Skills?
+# 👩‍💻 Women & AI
 
-**An interactive self-audit tool + facilitator guide from the Women & AI series**
+**A monthly meetup series driving AI adoption for women in the professional workforce**
 
-Built for the March 2026 Women & AI meetup — a monthly group I run as part of [MVP Club](https://www.mvpclub.ai).
-
-→ [**Try the live audit**](https://mvpclub-ai-audit.tiiny.site)
+Part of [MVP Club](https://www.mvpclub.ai) — an AI enablement community for non-technical professionals.
 
 ---
 
 ## What this is
 
-A 35-minute workshop designed to help professionals — especially women — recognize the AI skills they already have and learn how to make them visible. Most people are doing more with AI than they realize. The problem isn't skill. It's packaging.
+Women & AI is a sub-community I run within MVP Club — a monthly series of practical, hands-on sessions designed to help women build confidence and capability with AI. Each session tackles a different topic at the intersection of AI skills and professional growth.
 
-This repo contains both the interactive participant tool and the full facilitator guide, so you can see how I design and run these sessions.
+This isn't a speaker series or a networking event. Every session has a deliverable — something you walk away with that you can use the next day.
 
 ---
 
-## The four zones
+## Why it exists
+
+AI adoption doesn't happen evenly. Women are disproportionately underrepresented in AI fluency stats, not because of ability but because of access, confidence, and visibility. This group exists to close that gap — one practical session at a time.
+
+---
+
+## Monthly topics
+
+| Session | What happens |
+|---------|--------------|
+| **Are You Packaging Your AI Skills?** | Self-audit workshop — assess where you are, learn how to make your AI skills visible |
+| **Come Demo a Hack That Changed Your Workday** | Show-and-tell where members demo an AI workflow that's actually saving them time |
+| **The AI Thing I Was Afraid to Try** | Share what happened when you finally did the thing you were hesitant about |
+| **Build Your AI Origin Story** | Craft a 60-second narrative about your AI journey for interviews, intros, and LinkedIn |
+| **AI for the Job You Want, Not the Job You Have** | Map AI skills to your next career move, not just your current role |
+
+---
+
+## Featured session: AI Skills Self-Audit
+
+The March 2026 session focused on helping professionals recognize the AI skills they already have — and learn to package them for career visibility.
+
+### The four zones
 
 The audit scores participants across a packaging spectrum:
 
@@ -27,47 +47,28 @@ The audit scores participants across a packaging spectrum:
 | 3 | **Emerging** | Starting to name and share it |
 | 4 | **Positioned** | Actively leveraging it in visibility moments |
 
----
+### What's in this repo
 
-## What's in this repo
+**`mvpclub-ai-audit.html`** — The interactive self-audit participants fill out during the workshop. Includes 5 questions, live scoring that calculates your zone, and a commitment section with a copy-to-clipboard button for sharing.
 
-### `mvpclub-ai-audit.html`
-The interactive self-audit participants fill out during the workshop. Includes:
-- 5 questions covering what you're doing with AI and how you're packaging it
-- Live scoring that calculates your zone as you answer
-- A commitment section ("my one move this week") with a copy-to-clipboard button for sharing in Zoom chat
+**`women_ai_workshop_facilitator_guide_v2.html`** — The full facilitator guide with minute-by-minute run of show, talk tracks, facilitation tips, and drop-in-chat resources.
 
-### `women_ai_workshop_facilitator_guide_v2.html`
-The full facilitator guide I use to run the session. Includes:
-- **Run of show** — minute-by-minute timeline from opening hook to close
-- **Participant audit tab** — the shareable worksheet link and what it contains
-- **Facilitator notes** — talk tracks, facilitation tips, and drop-in-chat resources
-
----
-
-## Workshop structure
+### Workshop structure
 
 | Time | Block | What happens |
 |------|-------|--------------|
 | 0:00 | Opening hook | Drop the stat, set the stakes |
 | 2:00 | Framing | Walk through the four zones |
-| 7:00 | Core activity | 10 min solo audit (everyone fills out the interactive worksheet) |
+| 7:00 | Core activity | 10 min solo audit (interactive worksheet) |
 | 17:00 | Share-out | Breakout pairs + full-group surface |
 | 27:00 | Close | One move, this week — paste it in Zoom chat |
 | 32:00 | Buffer | Q&A + housekeeping |
 
 ---
 
-## About Women & AI
+## The bigger picture
 
-Women & AI is a monthly group I run as part of MVP Club. Each month we tackle a different topic — practical, hands-on sessions designed to help women build confidence and capability with AI.
-
-### Past and upcoming topics
-- **Are You Packaging Your AI Skills?** — self-audit workshop (March 2026)
-- **Come Demo a Hack That Changed Your Workday** — show-and-tell where members demo an AI workflow that's actually saving them time
-- **The AI Thing I Was Afraid to Try** — sharing what happened when you finally did the thing you were hesitant about
-- **Build Your AI Origin Story** — craft a 60-second narrative about your AI journey for interviews, intros, and LinkedIn
-- **AI for the Job You Want, Not the Job You Have** — map AI skills to your next career move, not just your current role
+Women & AI is one example of how I approach AI adoption for specific groups. Generic training doesn't work — people adopt AI when the content speaks to their context, their barriers, and their goals. This group is proof of that approach applied to a community I care about.
 
 → [mvpclub.ai](https://www.mvpclub.ai)
 
