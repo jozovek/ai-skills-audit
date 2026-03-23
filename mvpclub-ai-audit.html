@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Packaging Your AI Skills? · MVP Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #081F3F; --teal: #15465B; --amber: #D97706; --amber-soft: #EBA714;
+    --stone: #FAF5F0; --stone-dark: #E7DDD3;
+    --text: #081F3F; --text-muted: #15465B; --text-light: #6B7280; --border: #E7DDD3;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--stone); color: var(--text); line-height: 1.6; min-height: 100vh; }
+
+  .site-header { background: var(--navy); padding: .85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: 'Zilla Slab', serif; font-weight: 600; font-size: 17px; color: white; text-decoration: none; }
+  .logo span { color: var(--amber-soft); }
+  .header-tag { font-size: 11px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); padding: .25rem .85rem; border-radius: 20px; letter-spacing: .06em; text-transform: uppercase; }
+
+  .hero { background: var(--navy); color: white; padding: 3rem 1.5rem; text-align: center; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-soft); margin-bottom: .85rem; }
+  .hero h1 { font-family: 'Zilla Slab', serif; font-size: clamp(24px, 5vw, 38px); font-weight: 500; line-height: 1.2; margin-bottom: 1rem; max-width: 540px; margin-left: auto; margin-right: auto; }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,.75); max-width: 460px; margin: 0 auto 1.75rem; line-height: 1.65; }
+  .stat-pill { display: inline-block; background: rgba(217,119,6,.15); border: 1px solid rgba(235,167,20,.4); border-radius: 24px; padding: .55rem 1.35rem; font-size: 14px; font-style: italic; color: #FCD34D; }
+
+  .main { max-width: 600px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+  .spectrum-card { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
+  .spectrum-title { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 1rem; }
+  .spectrum-bar { display: flex; border-radius: 6px; overflow: hidden; height: 7px; margin-bottom: 1.1rem; }
+  .spectrum-bar div { flex: 1; }
+  .s1 { background: #E7DDD3; } .s2 { background: #EBA714; } .s3 { background: #D97706; } .s4 { background: #081F3F; }
+  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .zone { padding: .7rem .85rem; border-radius: 10px; border: 1px solid transparent; }
+  .zone-num { font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+  .zone-name { font-family: 'Zilla Slab', serif; font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .zone-desc { font-size: 12px; line-height: 1.4; }
+  .z1 { background: #FAF5F0; border-color: #E7DDD3; } .z1 .zone-num { color: var(--text-light); } .z1 .zone-name { color: var(--teal); } .z1 .zone-desc { color: var(--text-light); }
+  .z2 { background: #FEF9E7; border-color: #FCD34D; } .z2 .zone-num, .z2 .zone-name { color: #92400E; } .z2 .zone-desc { color: #B45309; }
+  .z3 { background: #FEF3C7; border-color: #F59E0B; } .z3 .zone-num, .z3 .zone-name { color: #78350F; } .z3 .zone-desc { color: #92400E; }
+  .z4 { background: var(--navy); border-color: #2D5A8F; } .z4 .zone-num { color: var(--amber-soft); } .z4 .zone-name { color: white; } .z4 .zone-desc { color: rgba(255,255,255,.7); }
+
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--text-light); margin: 2rem 0 .85rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border); }
+
+  .q-card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: .85rem; }
+  .q-num { font-size: 11px; font-weight: 500; color: var(--amber); margin-bottom: .3rem; letter-spacing: .06em; text-transform: uppercase; }
+  .q-text { font-family: 'Zilla Slab', serif; font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: .9rem; line-height: 1.45; }
+
+  .scale-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .scale-btn { flex: 1; min-width: 80px; padding: .5rem .4rem; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; text-align: center; cursor: pointer; color: var(--text-muted); background: var(--stone); transition: all .15s; line-height: 1.3; }
+  .scale-btn:hover { border-color: var(--amber); color: var(--amber); background: #FEF3C7; }
+  .scale-btn.selected { background: var(--navy); border-color: var(--navy); color: white; font-weight: 500; }
+
+  .q-textarea { width: 100%; min-height: 80px; border: 1px solid var(--border); border-radius: 8px; padding: .65rem .85rem; font-size: 14px; font-family: 'Inter', sans-serif; color: var(--text); background: var(--stone); resize: vertical; line-height: 1.55; transition: border-color .15s; }
+  .q-textarea:focus { outline: none; border-color: var(--amber); background: white; }
+  .q-textarea::placeholder { color: var(--text-light); }
+
+  .score-card { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 1.5rem; margin-top: 2rem; text-align: center; }
+  .score-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--text-light); margin-bottom: .75rem; }
+  .score-number { font-family: 'Zilla Slab', serif; font-size: 60px; color: var(--navy); line-height: 1; margin-bottom: .4rem; }
+  .score-zone-name { font-family: 'Zilla Slab', serif; font-size: 18px; font-weight: 500; color: var(--amber); margin-bottom: .5rem; }
+  .score-zone-desc { font-size: 14px; color: var(--text-muted); max-width: 380px; margin: 0 auto; line-height: 1.6; }
+  .score-placeholder { font-size: 14px; color: var(--text-light); font-style: italic; }
+
+  .commit-card { background: var(--navy); border-radius: 16px; padding: 1.5rem; margin-top: 1rem; }
+  .commit-title { font-family: 'Zilla Slab', serif; font-size: 22px; font-weight: 500; color: white; margin-bottom: .35rem; }
+  .commit-sub { font-size: 13px; color: rgba(255,255,255,.65); margin-bottom: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 1rem; }
+  .chip { padding: .35rem .85rem; border: 1px solid rgba(235,167,20,.4); border-radius: 20px; font-size: 13px; font-family: 'Inter', sans-serif; cursor: pointer; color: rgba(255,255,255,.75); background: rgba(217,119,6,.12); transition: all .15s; }
+  .chip:hover { background: rgba(217,119,6,.25); color: white; border-color: var(--amber-soft); }
+  .chip.selected { background: var(--amber); border-color: var(--amber); color: var(--navy); font-weight: 500; }
+  .commit-textarea { width: 100%; min-height: 64px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: .65rem .85rem; font-size: 14px; font-family: 'Inter', sans-serif; color: white; background: rgba(255,255,255,.08); resize: none; margin-bottom: .85rem; }
+  .commit-textarea::placeholder { color: rgba(255,255,255,.4); }
+  .commit-textarea:focus { outline: none; border-color: var(--amber-soft); }
+  .copy-btn { width: 100%; padding: .85rem; background: var(--amber); color: var(--navy); border: none; border-radius: 10px; font-size: 15px; font-weight: 500; font-family: 'Inter', sans-serif; cursor: pointer; transition: opacity .15s; }
+  .copy-btn:hover { opacity: .92; }
+  .copy-btn.done { background: #D1FAE5; color: #065F46; }
+
+  .footer { text-align: center; padding: 2rem 1.5rem; font-size: 13px; color: var(--text-light); border-top: 1px solid var(--border); margin-top: 2rem; }
+  .footer a { color: var(--teal); text-decoration: none; font-weight: 500; }
+
+  @media (max-width: 480px) {
+    .zones { grid-template-columns: 1fr; }
+    .scale-btn { min-width: 60px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="https://mvpclub.ai" target="_blank">mvpclub<span>.ai</span></a>
+  <span class="header-tag">Women &amp; AI · March 2026</span>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Quick self-audit · 8 minutes</div>
+  <h1>Are You Packaging Your AI Skills?</h1>
+  <p class="hero-sub">You're probably doing more with AI than you realize. The question is whether anyone — your manager, your next employer, your network — actually knows it.</p>
+  <div class="stat-pill">Only 10% of the workforce uses AI beyond basic tasks. If you're doing more, you're ahead.</div>
+</div>
+
+<div class="main">
+
+  <div class="spectrum-card">
+    <div class="spectrum-title">The four zones</div>
+    <div class="spectrum-bar"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div></div>
+    <div class="zones">
+      <div class="zone z1"><div class="zone-num">Zone 1</div><div class="zone-name">Hidden</div><div class="zone-desc">Using AI, telling no one</div></div>
+      <div class="zone z2"><div class="zone-num">Zone 2</div><div class="zone-name">Aware</div><div class="zone-desc">Know it's an advantage, no language for it yet</div></div>
+      <div class="zone z3"><div class="zone-num">Zone 3</div><div class="zone-name">Emerging</div><div class="zone-desc">Starting to name and share it</div></div>
+      <div class="zone z4"><div class="zone-num">Zone 4</div><div class="zone-name">Positioned</div><div class="zone-desc">Actively leveraging it in visibility moments</div></div>
+    </div>
+  </div>
+
+  <div class="section-label">Part 1 — What you're actually doing</div>
+
+  <div class="q-card">
+    <div class="q-num">Question 1</div>
+    <div class="q-text">How often are you using AI tools beyond "write this for me"?</div>
+    <div class="scale-row">
+      <button class="scale-btn" onclick="pick(this,'q1',1)">Rarely</button>
+      <button class="scale-btn" onclick="pick(this,'q1',2)">1–2x/week</button>
+      <button class="scale-btn" onclick="pick(this,'q1',3)">Daily</button>
+      <button class="scale-btn" onclick="pick(this,'q1',4)">It's how I work</button>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num">Question 2</div>
+    <div class="q-text">What's the most sophisticated thing you're doing with AI right now? Be honest — even if it feels small.</div>
+    <textarea class="q-textarea" placeholder="e.g. I built a prompt that turns client notes into project briefs in 60 seconds..."></textarea>
+  </div>
+
+  <div class="section-label">Part 2 — How you're packaging it</div>
+
+  <div class="q-card">
+    <div class="q-num">Question 3</div>
+    <div class="q-text">Have you mentioned your AI skills in a performance review, promo packet, or LinkedIn in the last 6 months?</div>
+    <div class="scale-row">
+      <button class="scale-btn" onclick="pick(this,'q3',1)">Not once</button>
+      <button class="scale-btn" onclick="pick(this,'q3',2)">Once or twice</button>
+      <button class="scale-btn" onclick="pick(this,'q3',3)">Sometimes</button>
+      <button class="scale-btn" onclick="pick(this,'q3',4)">Regularly</button>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num">Question 4</div>
+    <div class="q-text">If your manager or a recruiter asked "what's your AI experience?" right now — how confident are you in your answer?</div>
+    <div class="scale-row">
+      <button class="scale-btn" onclick="pick(this,'q4',1)">I'd stumble</button>
+      <button class="scale-btn" onclick="pick(this,'q4',2)">I'd wing it</button>
+      <button class="scale-btn" onclick="pick(this,'q4',3)">Pretty solid</button>
+      <button class="scale-btn" onclick="pick(this,'q4',4)">I have a pitch</button>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num">Question 5</div>
+    <div class="q-text">Where does your biggest gap live right now?</div>
+    <div class="scale-row">
+      <button class="scale-btn" onclick="pick(this,'q5',0)">Doing the skills</button>
+      <button class="scale-btn" onclick="pick(this,'q5',0)">Naming them</button>
+      <button class="scale-btn" onclick="pick(this,'q5',0)">Sharing them</button>
+      <button class="scale-btn" onclick="pick(this,'q5',0)">Believing it counts</button>
+    </div>
+  </div>
+
+  <div class="score-card">
+    <div class="score-eyebrow">Your packaging score</div>
+    <div id="score-display">
+      <div class="score-placeholder">Answer questions 1, 3, and 4 to see your zone</div>
+    </div>
+  </div>
+
+  <div class="commit-card">
+    <div class="commit-title">My one move this week</div>
+    <div class="commit-sub">Pick one thing. Write it down. Share it in the Zoom chat.</div>
+    <div class="chips">
+      <button class="chip" onclick="toggleChip(this)">Update LinkedIn headline</button>
+      <button class="chip" onclick="toggleChip(this)">Name 3 AI wins I've had</button>
+      <button class="chip" onclick="toggleChip(this)">Draft my "AI skills" paragraph</button>
+      <button class="chip" onclick="toggleChip(this)">Mention it in a 1:1 or standup</button>
+      <button class="chip" onclick="toggleChip(this)">Add to my promo packet</button>
+      <button class="chip" onclick="toggleChip(this)">Post about it on LinkedIn</button>
+    </div>
+    <textarea class="commit-textarea" id="commit-text" placeholder="Write your one move here..."></textarea>
+    <button class="copy-btn" id="copy-btn" onclick="copyCommit()">Copy to paste in Zoom chat →</button>
+  </div>
+
+</div>
+
+<footer class="footer">
+  Made with ♥ by <a href="https://mvpclub.ai" target="_blank">mvpclub.ai</a> — the AI enablement community for non-technical professionals.
+</footer>
+
+<script>
+  const scores = {};
+  function pick(btn, q, val) {
+    btn.closest('.scale-row').querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    if (val > 0) { scores[q] = val; updateScore(); }
+  }
+  function updateScore() {
+    const needed = ['q1','q3','q4'];
+    if (needed.filter(q => scores[q]).length < 2) return;
+    const total = needed.reduce((s, q) => s + (scores[q] || 2), 0);
+    const pct = Math.round((total / 12) * 100);
+    let zone, desc;
+    if (pct <= 33) { zone = 'Zone 1 — Hidden'; desc = 'You\'re doing real work with AI. The gap is visibility. Start by naming what you\'re doing — even just to yourself.'; }
+    else if (pct <= 55) { zone = 'Zone 2 — Aware'; desc = 'You know you have an edge, but you haven\'t found the language yet. That\'s the whole game right now.'; }
+    else if (pct <= 75) { zone = 'Zone 3 — Emerging'; desc = 'You\'re starting to own it. One more intentional push — a LinkedIn mention, a promo conversation — and you\'re there.'; }
+    else { zone = 'Zone 4 — Positioned'; desc = 'You\'re doing this right. Make sure every visibility moment — reviews, interviews, posts — reflects it.'; }
+    document.getElementById('score-display').innerHTML = `<div class="score-number">${pct}%</div><div class="score-zone-name">${zone}</div><div class="score-zone-desc">${desc}</div>`;
+  }
+  function toggleChip(chip) {
+    chip.classList.toggle('selected');
+    const selected = Array.from(document.querySelectorAll('.chip.selected')).map(c => c.textContent.trim()).join(', ');
+    if (selected) document.getElementById('commit-text').value = selected;
+  }
+  function copyCommit() {
+    const txt = document.getElementById('commit-text').value.trim();
+    if (!txt) { document.getElementById('commit-text').focus(); return; }
+    navigator.clipboard.writeText('My one move this week: ' + txt).catch(() => {});
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'Copied! Paste it in the Zoom chat ✓';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy to paste in Zoom chat →'; btn.classList.remove('done'); }, 3000);
+  }
+</script>
+</body>
+</html>
